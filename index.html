@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пример лендинга</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Премиальный светлый градиент */
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%);
+            overflow-x: hidden;
+            position: relative;
+            color: #1e293b;
+            padding: 2rem;
+        }
+
+        /* Мягкие пастельные сферы на фоне для красивого преломления */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        body::before {
+            width: 350px;
+            height: 350px;
+            background: #e0e7ff;
+            top: 10%;
+            left: 15%;
+        }
+
+        body::after {
+            width: 450px;
+            height: 450px;
+            background: #fae8ff;
+            bottom: 10%;
+            right: 10%;
+        }
+
+        /* Основной контейнер */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Минималистичный заголовок */
+        h1 {
+            font-weight: 600;
+            font-size: 2.7rem;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem;
+            color: #0f172a;
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 1.05rem;
+            color: #64748b;
+            margin-bottom: 4.5rem;
+            letter-spacing: 0.03em;
+        }
+
+        /* Сетка для карточек (три в ряд) */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        /* Эффект Светлого Liquid Glass */
+        .glass-card {
+            position: relative;
+            height: 400px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 10px 30px rgba(15, 23, 42, 0.04),
+                inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        /* Эффект при наведении */
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 30px 60px rgba(15, 23, 42, 0.08),
+                inset 0 1px 4px rgba(255, 255, 255, 0.6);
+        }
+
+        /* Стилизация изображений внутри премиального стекла */
+        .glass-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Изображение аккуратно заполняет карточку без искажений */
+            opacity: 0.85;     /* Слегка приглушаем для эффекта матовости */
+            transition: all 0.6s ease;
+        }
+
+        /* Эффект проявления картинки при наведении */
+        .glass-card:hover img {
+            opacity: 1;
+            transform: scale(1.03); /* Мягкий зум картинки внутри */
+        }
+
+        /* Адаптивный дизайн */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            p { margin-bottom: 3rem; }
+            .grid { gap: 1.5rem; }
+            .glass-card { height: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="hover-sound" src="audio/7822c61a6831a7c.mp3" preload="auto"></audio>
+
+    <div class="container">
+        <h1>Пример лендинга</h1>
+        <p>Чистая эстетика в светлых тонах</p>
+
+        <div class="grid">
+            <div class="glass-card">
+                <img src="images/8e8756589dfc3e52e638f2a107fc7345.jpg" alt="Кувшинки Моне 1">
+            </div>
+
+            <div class="glass-card">
+                <img src="images/20d373ed.jpg" alt="Кувшинки Моне 2">
+            </div>
+
+            <div class="glass-card">
+                <img src="images/Monet_-_Rosenstraeucher_im_Garten_von_Montgeron.jpg" alt="Розы в саду Монжерон">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Находим аудио и все карточки
+        const sound = document.getElementById('hover-sound');
+        const cards = document.querySelectorAll('.glass-card');
+
+        cards.forEach(card => {
+            // Воспроизведение при наведении
+            card.addEventListener('mouseenter', () => {
+                sound.currentTime = 0; // Сбрасываем в начало, чтобы звук мгновенно повторялся при частых наведениях
+                
+                // Современные браузеры требуют обработки промиса аудио из-за политик автовоспроизведения
+                sound.play().catch(error => {
+                    console.log("Браузер заблокировал звук до первого клика пользователя по экрану:", error);
+                });
+            });
+
+            // Мягкое затухание или остановка звука при уходе курсора (по желанию)
+            card.addEventListener('mouseleave', () => {
+                // Если хочешь, чтобы звук прерывался сразу, сними комментарий со строки ниже:
+                // sound.pause();
+            });
+        });
+    </script>
+</body>
+</html>
